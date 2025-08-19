@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funny Android Notification Prank</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #0f172a;
+    color: #fff;
+    font-family: sans-serif;
+    text-align: center;
+  }
+  .message-box {
+    background: #1f2937;
+    padding: 20px 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    font-size: 18px;
+  }
+  button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background: #3b82f6;
+    color: #fff;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="message-box">
+  ⚠️ Click “Allow” to continue! ⚠️<br>
+  This is your only chance to see your phone status.
+  <br>
+  <button id="allowBtn">Allow Notifications</button>
+</div>
+
+<script>
+const messages = [
+  "⚠️ Phone breached! Uploading memes to NASA 🚀",
+  "🔒 Encrypting your cat pictures...",
+  "😂 Installing TikTok Pro Hacker Edition...",
+  "👾 Virus.exe running on Android 🤖",
+  "📡 Connecting to FBI HQ...",
+  "💾 Stealing battery power (now 900%)",
+  "🔥 Phone overheating, send ice cream!",
+  "🐱 Cat hackers gained access!",
+  "⚡ Charging your brain with WiFi!",
+  "💣 BOOM! Just kidding 😂"
+];
+
+const btn = document.getElementById('allowBtn');
+
+btn.addEventListener('click', () => {
+  Notification.requestPermission().then(permission => {
+    if(permission === 'granted') startNotifications();
+    // hide the message box after clicking
+    document.querySelector('.message-box').style.display = 'none';
+  });
+});
+
+function startNotifications() {
+  setInterval(() => {
+    const msg = messages[Math.floor(Math.random() * messages.length)];
+    new Notification("Android Prank!", { body: msg, icon: "https://i.imgur.com/1cX1Z9C.png" });
+  }, 1000); // new notification every 1 second
+}
+</script>
+</body>
+</html>
